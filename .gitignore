@@ -8,3 +8,4 @@ build/
 .screenshots/
 
 tests/*.json
+*.jsonc

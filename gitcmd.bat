@@ -51,3 +51,5 @@ git -C E:\Apps\wddjson commit -m "（初始提交）完成阶段一" ^
     -m "阶段一搭建出了基础的框架，并添加了9个类型判断函数、get函数及其两个变种、dump和转义等"
 git -C E:\Apps\wddjson commit -m "完成阶段二" ^
     -m "阶段二设计好了在各容器中访问、查询与修改的方法，并重新设计了架构。"
+git -C E:\Apps\wddjson commit -m "完成阶段三" ^
+    -m "阶段三设计好了解析功能(Parser)，添加了专用异常类，且完成了输入流的处理。"

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <ostream>
 #include <string>
+//#include <exception>
 #include <cstddef>
 using namespace std;
 
@@ -25,7 +26,8 @@ int main() {
         {"key5", json::array_t{
             arr, json::array_t{}
         }},
-        {"key6", json::object_t{}}
+        {"key6", json::object_t{}},
+        {"key7", nullptr}
     };
     json special_s = "a\"b\\c\nd";
     cout << a.dump() << "\n" << b.dump() << "\n"
@@ -37,7 +39,7 @@ int main() {
          << special_s.dump() << endl;
     cout << arr.at((size_t)0) << "\n"
          << obj.at("key2").dump(3) << endl;
-    json j=nullptr;
+    json j=json::null;
     j["name"] = "WDDWXY";
     j["age"] = 20;
     j["height"] = 1.7;
@@ -70,6 +72,26 @@ int main() {
     json ei = json::array_t{json(1)};
     ei[(size_t)3] = 9;
     cout << ei.dump() << endl;              // 期望 [1,null,null,9]
+    json null2=json::parse("null");
+    const json &TRUE=json::parse("true"),&FALSE=json::parse("false");
+    cout << json(json::array_t{null2, TRUE, FALSE}) << endl;
+    json num42=json::parse("42");
+    cout << num42.dump() << endl;
+    json arrayparse=json::parse("[1,2,3,\"HI\",false]");
+    json objectparse=json::parse(
+        "{\"1\":0,\"2\":\"1\",\"3\":true,\"4\":[1,2,3],\"5\":{\"0\":null}}"
+    );
+    cout << arrayparse.dump() << "\n" << objectparse.dump() << endl;
+    json parse5=json::parse("{\"a\":[1,2,{\"b\":true}]}");
+    cout << parse5["a"][2]["b"].get<bool>() << endl;
+    const string &parse6="[\"1\",2]";
+    cout << (json::parse(parse6).dump() == parse6) << endl;
+    try {
+        json X=json::parse("[1,]");
+        cout << X.dump() << endl;
+    } catch (const json::parse_error &e) {
+        cout << "Parse Error at: " << e.byte << "\n" << e.what() << endl;
+    }
     return 0;
 }
 /* g++ -std=c++17 test_json.cpp -o test_json.exe -lm -O2 && test_json.exe */
